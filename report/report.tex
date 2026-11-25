@@ -7,6 +7,8 @@
 \usepackage[normalem]{ulem}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage[nosort,nocompress,noadjust]{cite}
+\renewcommand{\citepunct}{; }
 
 \pagestyle{empty}
 \parskip=0pt \parindent=0pt \lineskip=0pt \normallineskip=0pt \topskip=0pt
@@ -180,13 +182,13 @@
 }{\end{list}}
 
 \newcommand{\Рисунок}[3][]{%
-  \par\vskip24.15pt
+  \par\smallskip
   \begin{wpar}[\wcenter\wтекст]#2\end{wpar}%
   \def\w@expl{#1}\ifx\w@expl\empty\else
     \begin{wpar}[\wcenter\wподпись]#1\end{wpar}\fi
   \refstepcounter{wfig}%
   \begin{wpar}[\wcenter\wподпись]Рисунок \thewfig{} \Тире{} #3\end{wpar}%
-  \vskip24.15pt}
+  \smallskip}
 
 \newcommand{\Таблица}[1]{%
   \par\refstepcounter{wtab}%
@@ -205,7 +207,7 @@
   \list{\@biblabel{\@arabic\c@enumiv}}{%
     \settowidth{\labelwidth}{\@biblabel{99}}%
     \setlength{\labelsep}{0.5em}%
-    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep+\Абзац\relax}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
     \setlength{\itemindent}{0pt}\setlength{\listparindent}{\Абзац}%
     \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
     \setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}%
@@ -283,9 +285,12 @@
 \Раздел{Ход выполнения работы}
 Текст раздела.
 
+\begin{samepage}
 \Подраздел{Наименование подраздела}
 Текст подраздела со ссылкой на источник \cite{источник}, на рисунок
 \ref{рис:пример} и с подстрочной сноской\footnote{Текст сноски.}.
+\par
+\end{samepage}
 
 \Пункт Текст пункта. Пункты заголовков не имеют и в содержание не выносятся.
 
@@ -296,14 +301,15 @@
 \item третий элемент.
 \end{перечисление}
 
-Формула приводится отдельной строкой, номер — в круглых скобках справа:
+Формула~(\ref{форм:пример}) приводится отдельной строкой.
 \begin{equation}
+  \label{форм:пример}
   S = v t,
 \end{equation}
 
 где $S$ \Тире{} путь, м; \\
 \hspace*{\Абзац}$v$ \Тире{} скорость, м/с; \\
-\hspace*{\Абзац}$t$ \Тире{} время, с.
+\hspace*{\Абзац}$t$ \Тире{} время, с;
 
 Пояснение к рисунку \ref{рис:пример} приводится до самого рисунка.
 
@@ -318,7 +324,7 @@
 \begin{таблица}{Наименование таблицы\label{табл:пример}}
 \begin{tabular}{|l|c|c|}
 \hline
-Заголовок боковика & Заголовок графы & Заголовок графы \\
+\multicolumn{1}{|c|}{Заголовок боковика} & Заголовок графы & Заголовок графы \\
 \hline
 Строка & 1 & 2 \\
 \hline
